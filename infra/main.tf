@@ -57,3 +57,52 @@ resource "aws_elasticache_subnet_group" "redis" {
   name       = "smallworld-redis-subnets"
   subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]
 }
+
+
+
+resource "aws_elasticache_cluster" "redis" {
+  cluster_id           = "smallworld-redis"
+  engine               = "redis"
+  node_type            = "cache.t4g.micro"
+  num_cache_nodes      = 1
+  port                 = 6379
+  subnet_group_name    = aws_elasticache_subnet_group.redis.name
+  security_group_ids   = [aws_security_group.redis_sg.id]
+}
+
+
+
+resource "aws_secretsmanager_secret" "app_secrets" {
+  name = "smallworld/prod/app-secrets"
+}
+
+
+
+resource "aws_iam_role" "ecs_task_execution_role" {
+  name = "smallworld-ecs-execution-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Action    = "sts:AssumeRole"
+      Effect    = "Allow"
+      Principal = { Service = "https://amazonaws.com" }
+    }]
+  })
+}
+
+
+
+resource "aws_iam_role_policy" "secrets_access" {
+  name = "smallworld-read-app-secrets"
+  role = aws_iam_role.ecs_task_execution_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [aws_secretsmanager_secret.app_secrets.arn]
+    }]
+  })
+}
