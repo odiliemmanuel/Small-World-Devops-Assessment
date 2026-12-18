@@ -1,4 +1,4 @@
-#!/home/odili/smallworld-devops-assessment/smallworld_venv/bin/python3
+#!/home/odili/smallworld-devops-assessment/smallworld_venv/bin/python
 # -*- coding: utf-8 -*-
 import re
 import sys
