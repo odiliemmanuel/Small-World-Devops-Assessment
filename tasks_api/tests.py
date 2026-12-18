@@ -33,16 +33,16 @@ class TaskApiSecurityAndFlowTest(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
-    # def test_that_invalid_input_returns_400_status_code(self):
-    #     self.auth_as(self.token_a)
-    #
-    #     response = self.client.post(
-    #         self.process_url, {"email": "not-an-email", "message": "   "}
-    #     )
-    #
-    #     self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-    #
-    #
+    def test_that_invalid_input_returns_400_status_code(self):
+        self.auth_as(self.token_a)
+
+        response = self.client.post(
+            self.process_url, {"email": "not-an-email", "message": "   "}
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+
     # @patch("tasks_api.views.process_message_task.delay")
     # def test_that_successful_task_submission_and_owner_status_check(self, mock_delay):
     #     self.auth_as(self.token_a)
