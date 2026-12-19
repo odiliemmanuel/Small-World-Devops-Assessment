@@ -72,6 +72,7 @@ class TaskApiSecurityAndFlowTest(APITestCase):
             message="Private message",
         )
 
+
         self.auth_as(self.token_b)
         status_url = reverse("task-status", kwargs={"task_id": str(task.task_id)})
         response = self.client.get(status_url)
