@@ -3,14 +3,14 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
-# Virtual environments
+
 smallworld_venv/
 venv/
 
-# Environment variables
+
 .env
 
-# Terraform
+
 .terraform/
 *.tfstate
 *.tfstate.*
