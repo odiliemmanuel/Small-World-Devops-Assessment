@@ -3,7 +3,6 @@ from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
-
 from tasks_api.models import TaskSubmission
 from tasks_api.serializers import TaskCreateSerializer, TaskStatusSerializer
 from tasks_api.tasks import process_message_task
@@ -24,6 +23,8 @@ class ProcessTaskView(APIView):
             {"task_id": str(submission.task_id), "status": submission.status},
                   status=status.HTTP_202_ACCEPTED
         )
+
+
 
 
 class TaskStatusView(APIView):

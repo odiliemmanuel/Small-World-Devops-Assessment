@@ -1,8 +1,17 @@
-venv/
 __pycache__/
-*.pyc
-.env
-db/*.sqlite3
+*.py[cod]
 *.sqlite
 *.sqlite3
+
+# Virtual environments
 smallworld_venv/
+venv/
+
+# Environment variables
+.env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

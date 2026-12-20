@@ -8,7 +8,7 @@ from tasks_api.models import TaskSubmission
 @shared_task
 def process_message_task(task_id_str):
     try:
-        submission = TaskSubmission.objects.get(task_id_str=task_id_str)
+        submission = TaskSubmission.objects.get(task_id=task_id_str)
     except TaskSubmission.DoesNotExist:
         return
 

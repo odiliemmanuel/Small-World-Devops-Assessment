@@ -12,7 +12,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 
-RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+RUN addgroup --system appgroup \
+    && adduser --system --ingroup appgroup appuser \
+    && mkdir -p /app/db \
+    && chown -R appuser:appgroup /app/db
+
+USER appuser
 USER appuser
 
 
