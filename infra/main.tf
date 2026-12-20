@@ -1,41 +1,47 @@
 terraform {
-    required_version = ">= 1.5.0"
-    required_providers {
-        aws = {
-            source = "hasicorp/aws"
-            version = "~> 5.0"
-        }
+  required_version = ">= 1.5.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
     }
+  }
 }
 
 provider "aws" {
-    region = "eu-west-1"
+  region = "eu-west-1"
 }
 
 
 resource "aws_vpc" "main" {
-    cidir_block          = "10.0.0.0/16"
-    enable_dns_hostnames = true
-    enable_dns_support   = true
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_hostnames = true
+  enable_dns_support   = true
 }
 
 resource "aws_subnet" "private_a" {
-    vpc_id                 =  aws_vpc.main.id
-    cidr_block             =  "10.0.1.0/24"
-    availability_zone      =  "eu-west-1a"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "eu-west-1a"
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "eu-west-1b"
 }
 
 
 resource "aws_security_group" "ecs_tasks_sg" {
-    name    =  "smallworld-ecs-tasks-sg"
-    vpc_id  =  aws_vpc.main.id
+  name   = "smallworld-ecs-tasks-sg"
+  vpc_id = aws_vpc.main.id
 
-    egress {
-        from_port   =  0
-        to_port     =  0
-        protocol    = "-1"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 }
 
 
@@ -61,13 +67,13 @@ resource "aws_elasticache_subnet_group" "redis" {
 
 
 resource "aws_elasticache_cluster" "redis" {
-  cluster_id           = "smallworld-redis"
-  engine               = "redis"
-  node_type            = "cache.t4g.micro"
-  num_cache_nodes      = 1
-  port                 = 6379
-  subnet_group_name    = aws_elasticache_subnet_group.redis.name
-  security_group_ids   = [aws_security_group.redis_sg.id]
+  cluster_id         = "smallworld-redis"
+  engine             = "redis"
+  node_type          = "cache.t4g.micro"
+  num_cache_nodes    = 1
+  port               = 6379
+  subnet_group_name  = aws_elasticache_subnet_group.redis.name
+  security_group_ids = [aws_security_group.redis_sg.id]
 }
 
 
@@ -86,7 +92,7 @@ resource "aws_iam_role" "ecs_task_execution_role" {
     Statement = [{
       Action    = "sts:AssumeRole"
       Effect    = "Allow"
-      Principal = { Service = "https://amazonaws.com" }
+      Principal = { Service = "ecs-tasks.amazonaws.com" }
     }]
   })
 }
